@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipt Relay | Aevum Testnet</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header><span class="logo">RR</span><div><div class="brand">Receipt Relay</div><small>PAYMENTS OPERATIONS</small></div><span class="network" id="network">TESTNET ONLY</span></header>
+    <section class="intro"><small>INVOICE SETTLEMENT / 01</small><h1>Proof before fulfillment.</h1><p>Verify the invoice, the exact tUSD8 transfer and its confirmations before calling a payment settled.</p></section>
+    <section class="card">
+      <div class="top"><div><small>INVOICE LOOKUP</small><h2>Payment receipt</h2></div><span class="status" id="state" aria-live="polite">Ready</span></div>
+      <label for="id">Invoice ID</label><div class="row"><input id="id" placeholder="0x… (32 bytes)" spellcheck="false"><button id="lookup">Check invoice</button></div>
+      <div id="output" hidden><div class="amount"><span id="amount"></span> <small>tUSD8</small></div><dl>
+        <dt>Merchant</dt><dd id="merchant"></dd><dt>Invoice contract</dt><dd id="book"></dd>
+        <dt>Payment deadline</dt><dd id="expires"></dd><dt>Confirmation depth</dt><dd id="conf"></dd>
+        <dt>Transaction</dt><dd id="tx"></dd>
+      </dl></div>
+      <button id="demo" hidden>Run a local test payment</button>
+      <button id="wallet" hidden>Connect test wallet &amp; pay</button>
+      <p class="notice" id="notice" role="status">No real money. Use a dedicated test wallet only.</p>
+    </section>
+    <footer><span>01 Issue</span><span>02 Settle</span><span>03 Verify</span></footer>
+  </main>
+</body></html>
