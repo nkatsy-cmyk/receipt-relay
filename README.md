@@ -27,13 +27,15 @@ Official configuration: chain **44005**, [RPC](https://rpc-test.qday.info), [exp
 
 The CLI refuses other chains and verifies the configured tUSD8 contract. The browser has no merchant key. The server never sends webhooks by itself. To integrate fulfillment, set a private WEBHOOK_KEY and WEBHOOK_API_BEARER on the viewer; fetch the signed packet at GET /api/webhook-packet?id=… (bearer auth), then POST the packet's exact body with X-Receipt-Signature to a receiver you operate. Start the optional loopback receiver with WEBHOOK_KEY, INVOICE_BOOK, MERCHANT and **npm run receiver**. Duplicate events are recognized by chain, contract and invoice ID, and a conflicting event is flagged instead of being silently applied.
 
+## Reproduce the testnet proof
+
+After `npm ci --include=dev`, run `node recovery-proof.mjs` from the repository root. It reads the existing Aevum testnet transaction and replays receiver recovery in a fresh temporary database. No wallet keys, new transactions, or fees are required. See the [proof and transaction link](docs/aevum-proof.md) and [46-second demo](docs/receipt-relay-demo.mp4).
+
 ## Design and verification
 
 - The contract has a single immutable merchant and token, no custody, no upgrade authority, no mainnet configuration, no automatic spending, and no over/underpayment path.
 - Invoice IDs go on-chain. Use random opaque labels, never customer names or order details. Amounts, wallet addresses and timing are public on Aevum.
 - The API calls the configured RPC to confirm current chain, token, receipt, and matching transfer; production would require independent RPCs, a deeper chain-specific settlement policy, tested reorg recovery, and a contract audit.
 - There is no blanket allowance, push webhook job, automatic refund or finality guarantee. Signed packets can be pulled once a payment is verified, and the receiving side can deduplicate retries.
-- Live public RPC access and the official tUSD8 decimals were checked read-only. This package does not claim a public testnet deployment or genuine testnet payment until explorer evidence exists. See docs/DORAHACKS.md for the competitive deliverables still required.
+- [Aevum testnet recovery proof](docs/aevum-proof.md): a 1 tUSD8 payment settled while the receiver was offline. The original signed receipt was accepted after recovery; replay after a restart returned `already_applied`, and SQLite contained exactly one receipt. No second payment was sent.
 - [Official builder challenge](https://qday.io/builder-challenge) · [QDay starter kit and network reference](https://github.com/qday-io/aevum-starter-kit).
-
-Public testnet evidence: [Aevum recovery proof](docs/aevum-proof.md).
