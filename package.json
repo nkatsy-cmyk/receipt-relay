@@ -1,0 +1,31 @@
+{
+  "name": "aevum-receipt",
+  "version": "1.0.0",
+  "description": "Testnet-only tUSD8 invoicing and verifiable receipts",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.mjs",
+    "demo": "node src/local-demo.mjs",
+    "testnet": "node src/testnet.mjs",
+    "receiver": "node src/receiver.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "solc": "0.8.30",
+    "viem": "2.43.3"
+  },
+  "devDependencies": {
+    "ganache": "7.9.2",
+    "jsdom": "27.0.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
