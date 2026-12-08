@@ -1,0 +1,18 @@
+  ✔ reject wrong network and no invoice (8.383007ms)
+  ✔ issue, reject duplicate, reject unauthorised payer and missing approval (5549.792442ms)
+  ✔ settle exactly once and only confirm after another block (3390.800626ms)
+  ✔ receiver rejects tampering and remembers the receipt after restart (10.494028ms)
+  ✔ expired invoice never moves funds (2241.885735ms)
+  ✔ serve visible page and verified receipt over HTTP (72.635844ms)
+✔ invoice → payment → exact transfer → depth → stable signed receipt (16409.784926ms)
+✔ UI renders invoice and confirms payment from its own button (8682.73016ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17546.875419
+
+Public Aevum RPC preflight: chain ID 44005, official tUSD8 decimals 6. No transaction broadcast.
